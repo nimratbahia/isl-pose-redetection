@@ -1,2 +1,47 @@
 # isl-pose-redetection
-Code for: Pose-guided hand re-detection for lightweight, signer-independent recognition of Indian Sign Language signs by deaf school students
+
+Code for the article:
+
+> N. K. Bahia, R. Rani. *Pose-guided hand re-detection for lightweight, signer-independent recognition of Indian Sign Language signs by deaf school students.* Submitted to Signal, Image and Video Processing.
+
+The pipeline extracts MediaPipe Hands landmarks, builds 605 rotation- and scale-invariant geometric features, and classifies them with an RBF SVM (random forest, LightGBM and MLP are compared). When fewer than two hands are found, **pose-guided re-detection** runs MediaPipe Pose, crops a square around each visible wrist (side 1.6 × shoulder width), resizes it to 256 × 256 px and runs MediaPipe Hands again on the crop. A HOG + linear SVM baseline is included.
+
+## Data
+
+- **NITJ-ISL** (37,440 images from 37 deaf school students; 36 characters on plain and complex backgrounds, 24 words on complex backgrounds) was collected by the authors and is available from the corresponding author on reasonable request. It is not included here.
+- **External dataset**: Singh et al. (2022), *Static gestures of Indian Sign Language (ISL) for English alphabet, Hindi vowels and numerals*, Mendeley Data, doi:[10.17632/7tsw22y96w.1](https://doi.org/10.17632/7tsw22y96w.1), CC BY 4.0.
+
+## Environment
+
+Two Python environments were used (Linux, CPU only):
+
+- `scripts/requirements_extract.txt`: landmark and pose extraction (`mediapipe==0.10.18`, which still ships the legacy `mp.solutions.hands` / `pose` models).
+- `scripts/requirements_models.txt`: features, classifiers and figures (`scikit-learn==1.7.2`, `lightgbm==4.7.0`, `scikit-image`).
+
+## Paths
+
+The scripts use fixed paths from our setup: the NITJ-ISL folders under `~/mnt/CLAUDE/Dataset/`, outputs under `~/mnt/CLAUDE/p2/outputs/`, and the external dataset under `~/mnt/Static gestures of Indian Sign Language (ISL) .../ISL Images`. Edit the path constants at the top of each script for your machine. Each NITJ-ISL set folder holds an `official_split.csv` (file, class, student_no, set) that defines the signer-independent split.
+
+## Scripts (in `scripts/`, run in order)
+
+| Script | Purpose |
+|---|---|
+| `01_extract_landmarks.py` | First-pass MediaPipe Hands landmarks for all NITJ-ISL images |
+| `features.py` | Feature construction: normalised coordinates, geometry (angles, distances, orientation), two-hand block |
+| `02_train_eval.py` | SVM / random forest / LightGBM / MLP on the official split |
+| `03_hog_baseline.py` | HOG + linear SVM (SGD, hinge loss) baseline |
+| `04_loso.py` | Leave-one-signer-out evaluation |
+| `05_bench_mediapipe.py`, `06_bench_classifiers.py` | Latency and model size |
+| `07_failure_analysis.py` | Detection by set, class, signer and sign type |
+| `08_figures.py` | Figures |
+| `09_ext_extract.py`, `10_ext_eval.py`, `13_ext_hog.py` | External dataset: extraction, held-out age-group evaluation, HOG baseline |
+| `retry.py` | Pose-guided re-detection (class `Retry`) |
+| `11_retry_extract.py` | Re-detection on NITJ-ISL (`--data nitj`) or the external dataset (`--data ext`) |
+| `12_eval_retry_nitj.py` | Evaluation with re-detected landmarks |
+| `14_update_plain3.py`, `15_hog_plain.py` | Re-extraction and HOG after re-cropping plain-background class 3 |
+| `16_fig_examples_blurred.py` | Example figure with faces blurred |
+| `17_bench_retry_single.py` | Single-process re-detection latency |
+
+## Licence
+
+MIT (see `LICENSE`).
