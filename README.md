@@ -8,8 +8,8 @@ The pipeline extracts MediaPipe Hands landmarks, builds 605 rotation- and scale-
 
 ## Data
 
-- **NITJ-ISL** (37,440 images from 37 deaf school students; 36 characters on plain and complex backgrounds, 24 words on complex backgrounds) was collected by the authors. The images are available from the corresponding author on reasonable request.
-- **`data/`**: MediaPipe landmarks of all NITJ-ISL images (first pass and with hand recovery) and the official signer-independent split. No images or faces. See `data/README.md`.
+- **NITJ-ISL** (37,440 images from 37 deaf school students; 36 characters on plain and complex backgrounds, 24 words on complex backgrounds) was collected by the authors and is available from the corresponding author on reasonable request. A face-anonymised sample subset is public at https://doi.org/10.5281/zenodo.21713512.
+- **`data/`**: MediaPipe landmarks of all NITJ-ISL images and the official split files will be added here when the article is published (no images or faces). See `data/README.md`.
 - **External dataset**: Singh et al. (2022), *Static gestures of Indian Sign Language (ISL) for English alphabet, Hindi vowels and numerals*, Mendeley Data, doi:[10.17632/7tsw22y96w.1](https://doi.org/10.17632/7tsw22y96w.1), CC BY 4.0.
 
 ## Environment
@@ -21,7 +21,7 @@ Two Python environments were used (Linux, CPU only):
 
 ## Paths
 
-The scripts use fixed paths from our setup: the NITJ-ISL folders under `~/mnt/CLAUDE/Dataset/`, outputs under `~/mnt/CLAUDE/p2/outputs/`, and the external dataset under `~/mnt/Static gestures of Indian Sign Language (ISL) .../ISL Images`. Edit the path constants at the top of each script for your machine. To start from the released landmarks instead of images, load the files in `data/` and use `features.py` and `02_train_eval.py`.
+The scripts use fixed paths from our setup: the NITJ-ISL folders under `~/mnt/CLAUDE/Dataset/`, outputs under `~/mnt/CLAUDE/p2/outputs/`, and the external dataset under `~/mnt/Static gestures of Indian Sign Language (ISL) .../ISL Images`. Edit the path constants at the top of each script for your machine. Once the landmarks are in `data/`, you can start from them instead of images with `features.py` and `02_train_eval.py`.
 
 ## Scripts (in `scripts/`, run in order)
 
@@ -49,4 +49,4 @@ The scripts use fixed paths from our setup: the NITJ-ISL folders under `~/mnt/CL
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Landmark data: see `data/README.md`.
+Code: MIT (see `LICENSE`). Landmark data (after publication): see `data/README.md`.
